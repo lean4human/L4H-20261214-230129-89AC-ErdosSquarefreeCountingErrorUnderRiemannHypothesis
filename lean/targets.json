@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "a71a38fadcd68d8ad925e1a68ff553028aa7ab8d0804e878293116f3e72cb4d7",
-      "source": {
-        "revision": "2dce036b64242808574b8284cf15a00f2fc772ca",
-        "path": "README.md",
-        "sha256": "a625292a56d2fee6788681e46ac1f294035fe35e7b041f613c51956b93872eba",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Some Recent Advances and Current Problems in Number Theory (1965), printed page 206, immediately after equation (24), sentence beginning “One would expect the Riemann Hypothesis to give”.",
-        "prior_credit": "Paul Erdős stated the conditional expectation. C. J. A. Evelyn and E. H. Linfoot established the unconditional oscillation lower bound at exponent one quarter. H.-Q. Liu proved a conditional upper bound at exponent eleven thirty-fifths with arbitrarily small positive slack. Skyler Niedzielski formalized the oscillation lower bound."
-      },
       "reading": {
         "en": {
           "statement": "Does the Riemann hypothesis imply that, for every real $\\varepsilon>0$,\n$$E(x)=o\\!\\left(x^{1/4+\\varepsilon}\\right)\\qquad(x\\to+\\infty)?$$",
@@ -35,7 +23,43 @@
           "title": "埃尔德什的无平方因子数计数误差猜想（假定黎曼猜想）",
           "value": "形式化明确了黎曼猜想作为前提的位置，并要求误差估计对任意正的指数余量成立。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "计入 1 以及恰好等于截点的正无平方因子整数。自然数 0 的取值与无穷远估计无关。ε=0 在原问允许的范围外。",
+        "correspondence": {
+          "conclusion": "在趋于正无穷时，误差对于四分之一加任意正余量的幂均为 little-o。",
+          "correspondence": "实数截点 x 与自然数截点 n=⌊x⌋ 的计数相同。误差相差有界，n 与 x 的比趋于 1。逐个正余量的 big-O 通过取一半余量推出相应 little-o。",
+          "definitions": "Q(x) 为闭区间 [1,x] 内正无平方因子整数的个数，E(x) 为 Q(x) 减去六倍 x 除以圆周率的平方。",
+          "hypotheses": "黎曼猜想放在蕴含前件。后件对任意严格为正的实数指数余量量化。",
+          "reviewer": "site-review-SLc2VSacGZc4UIoNxmhCgoPsvzVPw0Fo-jx8Oh55pu8",
+          "scope": "本题裁决四分之一加正余量的条件估计。E969 主问题要求确定一般误差的真实量级，在冻结目标中另需明确的比较尺度。",
+          "source_statement": "直接提问见 Paul Erdős 1965 年印刷页 206 式（24）紧接的句子。1981 年印刷页 176 第 3 节首段复述计数、主项、振荡障碍和当时的条件上界。"
+        },
+        "dependencies": "静态核对 `RiemannHypothesis`、`Finset.Icc`、`Squarefree`、`Real.rpow` 与 `Asymptotics.IsLittleO`。运行了冻结批次指定的 KaTeX 0.19.1。",
+        "domains": "题面使用实数 x≥1 和正实数 ε。Lean 在自然数 atTop 使用实值误差与实值比较函数。",
+        "evidence": {
+          "audit_sha256": "e555459dc10a12c69a1976386f853c78e476bd890074d53b13bdfae3f62da6cf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0ecd9d063acc9aec6a37dd66ebe406455463b909253c694861be064f1c034b23"
+        },
+        "nonvacuity": "比较函数对充分大的截点严格为正。已知四分之一次幂的振荡正好说明严格为正的余量具有数学意义。",
+        "preparer": "site-publication-2dce036b64242808574b8284cf15a00f2fc772ca",
+        "reviewer": "site-review-SLc2VSacGZc4UIoNxmhCgoPsvzVPw0Fo-jx8Oh55pu8",
+        "source_sha256": "a625292a56d2fee6788681e46ac1f294035fe35e7b041f613c51956b93872eba",
+        "target_digest": "a71a38fadcd68d8ad925e1a68ff553028aa7ab8d0804e878293116f3e72cb4d7"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Some Recent Advances and Current Problems in Number Theory (1965), printed page 206, immediately after equation (24), sentence beginning “One would expect the Riemann Hypothesis to give”.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős stated the conditional expectation. C. J. A. Evelyn and E. H. Linfoot established the unconditional oscillation lower bound at exponent one quarter. H.-Q. Liu proved a conditional upper bound at exponent eleven thirty-fifths with arbitrarily small positive slack. Skyler Niedzielski formalized the oscillation lower bound.",
+        "revision": "2dce036b64242808574b8284cf15a00f2fc772ca",
+        "sha256": "a625292a56d2fee6788681e46ac1f294035fe35e7b041f613c51956b93872eba"
+      },
+      "state": "ready",
+      "target_digest": "a71a38fadcd68d8ad925e1a68ff553028aa7ab8d0804e878293116f3e72cb4d7"
     }
   }
 }
