@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "本题的误差估计在假定黎曼猜想时接受检验，原刊提到的无条件估计是背景。",
+      "clause": "conditional-on-riemann-hypothesis",
+      "conclusion": "证明该蕴含会肯定 Erdős 的条件预期。证明该蕴含的否定则在逻辑上给出对该条件预期的否定。",
+      "definitions": "`RiemannHypothesis` 指 Mathlib 中黎曼 ζ 函数的非平凡零点实部为二分之一的命题。",
+      "dependencies": "冻结文件导入 Mathlib。`RiemannHypothesis` 的语义通过公开声明核对，本次仅静态审阅。",
+      "hypotheses": "式（24）后明说预期由黎曼猜想推出该误差估计。Lean 把 `RiemannHypothesis` 放在蕴含号左侧。",
+      "nonvacuity": "前件采用通行的黎曼猜想命题，原文和冻结稿明确指向同一个独立的数学假设。",
+      "quantifiers": "外层蕴含的前件是一个确定的命题，后件才对每个正的实数余量作全称量化。",
+      "scope_and_credit": "Paul Erdős 在 1965 年印刷页 206 式（24）后提出这项条件预期。1981 年第 176 页记录的是已知条件估计。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "1 没有素数平方因子，应当计入。n 为 0 时区间为空，该有限起始项对趋于正无穷的估计没有影响。",
+      "clause": "count-positive-squarefree-integers",
+      "conclusion": "该基数等于原刊的 Q(n)。1981 年印刷页 176 第 3 节开头明确从 q₁ 等于 1 开始计数。",
+      "definitions": "`Finset.Icc (1 : ℕ) n` 表示正整数闭区间，`Squarefree` 过滤后用 `card` 取基数并转成实数。",
+      "dependencies": "使用 Mathlib 在自然数上的闭区间、无平方因子谓词和有限集基数。固定 969.lean 第 37 至 44 行给出同一计数及例子。",
+      "hypotheses": "在自然数中，任何非单位数都有素因子，所以非单位平方整除与某个素数平方整除是等价条件。",
+      "nonvacuity": "例如截至 10 的无平方因子正整数是 1、2、3、5、6、7 和 10，共七个，固定上游源码也列有这项例子。",
+      "quantifiers": "对每个自然数截点 n 统计区间内的全部合条件整数，以闭区间纳入与 n 相等的项。",
+      "scope_and_credit": "计数定义来自 Erdős 两版原刊，固定 Formal Conjectures 源码的相同计数用于对照定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 取下整时，计数完全相同，误差差为 −(6/π²)(x−n)。该差的绝对值小于 6/π²，除以任一所问正幂后趋于零。",
+      "clause": "subtract-real-leading-term",
+      "conclusion": "1965 年印刷页 206 式（24）和 1981 年印刷页 176 第 3 节首段的主项均为六倍截点除以圆周率的平方。",
+      "definitions": "基数先转入实数，再减去 (6 / Real.pi ^ 2) * (n : ℝ)，因此误差是带符号的实数。",
+      "dependencies": "使用实数强制转换、`Real.pi` 和通常的平方与实数减法。固定上游第 46 至 48 行采用相同归一化。",
+      "hypotheses": "实数题面取 x 至少为 1。该范围内按实数算术定义主项和误差，整数截点直接代入。",
+      "nonvacuity": "主项系数严格为正。例在截点 1，误差是 1 减去该系数，反映了计数函数和线性主项之间的差。",
+      "quantifiers": "每个截点都用 a 乘以该截点作为主项，其中 a 固定为六除以圆周率的平方。",
+      "scope_and_credit": "两版原刊都给出这一主项。后续文献中的振荡下界和条件上界都用同一误差定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "严格正的余量排除 ε 等于零。相同固定指数处的 big-O 本身推不出 little-o，转换依赖全称量词。",
+      "clause": "every-positive-real-exponent-slack",
+      "conclusion": "逐个正 ε 的 little-o 蕴含逐个正 ε 的 big-O。反向用 ε/2 的 big-O，除以 x^(1/4+ε) 后余下趋于零的 x^(−ε/2)。",
+      "definitions": "比较指数是实数四分之一加 ε。Lean 用实数除法构造四分之一，再由 `Real.rpow` 计算实幂。",
+      "dependencies": "两种记号的等价使用实数幂的乘除法和 x^(−ε/2) 的极限。该推导不依赖新的数论估计。",
+      "hypotheses": "正余量位于黎曼猜想蕴含的后件，且允许小于任一给定的正数，例如取 ε 的一半。",
+      "nonvacuity": "任何固定的正指数差都可被更小的 ε 检验。即使在黎曼猜想下有十一除以三十五加正余量的界，也仍欠缺较小 ε。",
+      "quantifiers": "量词严格为任意实数 ε 大于零。对每个 ε 分别取渐近界，其常数或最终阈值可以依赖该 ε。",
+      "scope_and_credit": "1965 年原句的任意正余量用数学惯例读出。Simonič 的一般无高次幂因子猜想取 k 等于 2 给出等价的 big-O 形式。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "自然数 atTop 可忽略 0，而实数定义从 1 开始。整数截点处取整差为零，非整数截点处取整差被 1 控制。",
+      "clause": "little-o-at-infinity",
+      "conclusion": "对固定正指数 b=1/4+ε，E(n)/x^b 等于 (E(n)/n^b)(n/x)^b，且 (n/x)^b 趋于 1。再减去趋于零的 a(x−n)/x^b 即得实数 little-o。反向直接限制到整数。",
+      "definitions": "`IsLittleO` 在自然数 `atTop` 上以范数衡量误差。比较函数对充分大的 n 为正，等价于绝对误差与比较函数的商趋于零。",
+      "dependencies": "仅使用取整恒等式、有界取整误差、正实数幂以及 little-o 的范数语义。Lean 源码逐字审阅，未执行内核验证。",
+      "hypotheses": "令 n 为 x 的下整并令 a 为六除以圆周率的平方。x 趋于正无穷时 n 同时趋于正无穷，且 E(x)=E(n)−a(x−n)。",
+      "nonvacuity": "Evelyn 与 Linfoot 的无条件结果排除了零余量处的 little-o，任意固定正余量下比较函数则随着截点增大。",
+      "quantifiers": "对于固定的正余量，所有充分大的截点都满足任意给定的正相对误差容许值所对应的界。",
+      "scope_and_credit": "本条对应 Erdős 的条件上界。Evelyn 与 Linfoot 的四分之一次幂振荡下界和 Liu 的较弱条件上界是部分结果。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0ecd9d063acc9aec6a37dd66ebe406455463b909253c694861be064f1c034b23",
+  "repository": "lean4human/L4H-20261214-230129-89AC-ErdosSquarefreeCountingErrorUnderRiemannHypothesis",
+  "reviewer_operation": "site-review-SLc2VSacGZc4UIoNxmhCgoPsvzVPw0Fo-jx8Oh55pu8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1965 年印刷页 206 在式（24）后明确写出预期由黎曼猜想推出 o(x^(1/4+ε))。冻结稿保留原计数、6x/π² 主项、条件方向和任意正余量。实数截点下整后只产生有界的主项差，归一化比值在自然数和实数截点相互传递。这样证明或否证冻结命题即可裁决这一条件预期。1981 年第 176 页给出的是背景估计。E969 的一般量级提问仍缺明确的比较函数。",
+  "source_digest": "a625292a56d2fee6788681e46ac1f294035fe35e7b041f613c51956b93872eba",
+  "target_id": "proposition"
+}
