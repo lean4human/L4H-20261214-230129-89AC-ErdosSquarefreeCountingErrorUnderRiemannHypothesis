@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does the Riemann hypothesis imply that, for every real $\\varepsilon>0$,",
+      "id": "conditional-on-riemann-hypothesis",
+      "lean_fragment": "RiemannHypothesis →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For real $x\\ge 1$, let $Q(x)$ count the positive squarefree integers up to and including $x$. A positive integer is squarefree if it is divisible by no square of a prime.",
+      "id": "count-positive-squarefree-integers",
+      "lean_fragment": "(((Finset.Icc (1 : ℕ) n).filter Squarefree).card : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $E(x)=Q(x)-\\frac{6}{\\pi^2}x$.",
+      "id": "subtract-real-leading-term",
+      "lean_fragment": "(((Finset.Icc (1 : ℕ) n).filter Squarefree).card : ℝ) -\n          (6 / Real.pi ^ 2) * (n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every real $\\varepsilon>0$,\n$$E(x)=o\\!\\left(x^{1/4+\\varepsilon}\\right)\\qquad(x\\to+\\infty)?$$",
+      "id": "every-positive-real-exponent-slack",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$E(x)=o\\!\\left(x^{1/4+\\varepsilon}\\right)\\qquad(x\\to+\\infty)?$$",
+      "id": "little-o-at-infinity",
+      "lean_fragment": "Asymptotics.IsLittleO (Filter.atTop : Filter ℕ)\n      (fun n : ℕ =>\n        (((Finset.Icc (1 : ℕ) n).filter Squarefree).card : ℝ) -\n          (6 / Real.pi ^ 2) * (n : ℝ))\n      (fun n : ℕ => Real.rpow (n : ℝ) ((1 : ℝ) / 4 + ε))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2dce036b64242808574b8284cf15a00f2fc772ca",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement fixes the positive squarefree count, its leading term, and the requirement that the conditional estimate hold for every positive exponent slack.",
+      "credit": "Paul Erdős stated the conditional expectation in 1965. Evelyn and Linfoot established the unconditional oscillation bound. H.-Q. Liu improved the conditional upper estimate, and Skyler Niedzielski formalized the oscillation bound.",
+      "motivation": "How much does the Riemann hypothesis sharpen the error in counting squarefree integers? The known oscillation bound rules out a little-o estimate at the one-quarter power.",
+      "statement": "Does the Riemann hypothesis imply that, for every real $\\varepsilon>0$,\n$$E(x)=o\\!\\left(x^{1/4+\\varepsilon}\\right)\\qquad(x\\to+\\infty)?$$",
+      "title": "Erdős’s squarefree counting error conjecture under the Riemann hypothesis"
+    },
+    "zh": {
+      "contribution": "形式化明确了正无平方因子整数的计数、线性主项，以及条件估计须对任意正指数余量成立的要求。",
+      "credit": "保罗·埃尔德什于 1965 年提出这项条件预期。Evelyn 与 Linfoot 给出无条件振荡下界，H.-Q. Liu 改进条件上界，Skyler Niedzielski 形式化了这项下界。",
+      "motivation": "黎曼猜想能把无平方因子整数的计数误差压到多小？已知振荡下界排除了误差相对于四分之一次幂的 little-o 估计。",
+      "statement": "黎曼猜想是否蕴含对每个实数 $\\varepsilon>0$ 都有\n$$E(x)=o\\!\\left(x^{1/4+\\varepsilon}\\right)\\qquad(x\\to+\\infty)?$$",
+      "title": "埃尔德什的无平方因子数计数误差猜想（假定黎曼猜想）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-230129-89AC-ErdosSquarefreeCountingErrorUnderRiemannHypothesis",
+  "review_scope": {
+    "boundary_cases": "计入 1 以及恰好等于截点的正无平方因子整数。自然数 0 的取值与无穷远估计无关。ε=0 在原问允许的范围外。",
+    "correspondence": {
+      "conclusion": "在趋于正无穷时，误差对于四分之一加任意正余量的幂均为 little-o。",
+      "correspondence": "实数截点 x 与自然数截点 n=⌊x⌋ 的计数相同。误差相差有界，n 与 x 的比趋于 1。逐个正余量的 big-O 通过取一半余量推出相应 little-o。",
+      "definitions": "Q(x) 为闭区间 [1,x] 内正无平方因子整数的个数，E(x) 为 Q(x) 减去六倍 x 除以圆周率的平方。",
+      "hypotheses": "黎曼猜想放在蕴含前件。后件对任意严格为正的实数指数余量量化。",
+      "reviewer": "site-review-SLc2VSacGZc4UIoNxmhCgoPsvzVPw0Fo-jx8Oh55pu8",
+      "scope": "本题裁决四分之一加正余量的条件估计。E969 主问题要求确定一般误差的真实量级，在冻结目标中另需明确的比较尺度。",
+      "source_statement": "直接提问见 Paul Erdős 1965 年印刷页 206 式（24）紧接的句子。1981 年印刷页 176 第 3 节首段复述计数、主项、振荡障碍和当时的条件上界。"
+    },
+    "dependencies": "静态核对 `RiemannHypothesis`、`Finset.Icc`、`Squarefree`、`Real.rpow` 与 `Asymptotics.IsLittleO`。运行了冻结批次指定的 KaTeX 0.19.1。",
+    "domains": "题面使用实数 x≥1 和正实数 ε。Lean 在自然数 atTop 使用实值误差与实值比较函数。",
+    "nonvacuity": "比较函数对充分大的截点严格为正。已知四分之一次幂的振荡正好说明严格为正的余量具有数学意义。",
+    "preparer": "site-publication-2dce036b64242808574b8284cf15a00f2fc772ca",
+    "reviewer": "site-review-SLc2VSacGZc4UIoNxmhCgoPsvzVPw0Fo-jx8Oh55pu8",
+    "source_sha256": "a625292a56d2fee6788681e46ac1f294035fe35e7b041f613c51956b93872eba",
+    "target_digest": "a71a38fadcd68d8ad925e1a68ff553028aa7ab8d0804e878293116f3e72cb4d7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Some Recent Advances and Current Problems in Number Theory (1965), printed page 206, immediately after equation (24), sentence beginning “One would expect the Riemann Hypothesis to give”.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős stated the conditional expectation. C. J. A. Evelyn and E. H. Linfoot established the unconditional oscillation lower bound at exponent one quarter. H.-Q. Liu proved a conditional upper bound at exponent eleven thirty-fifths with arbitrarily small positive slack. Skyler Niedzielski formalized the oscillation lower bound.",
+    "revision": "2dce036b64242808574b8284cf15a00f2fc772ca",
+    "sha256": "a625292a56d2fee6788681e46ac1f294035fe35e7b041f613c51956b93872eba"
+  },
+  "source_digest": "a625292a56d2fee6788681e46ac1f294035fe35e7b041f613c51956b93872eba",
+  "sources": {
+    "README.md": {
+      "sha256": "a625292a56d2fee6788681e46ac1f294035fe35e7b041f613c51956b93872eba"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nRiemannHypothesis →\n  ∀ ε : ℝ, 0 < ε →\n    Asymptotics.IsLittleO (Filter.atTop : Filter ℕ)\n      (fun n : ℕ =>\n        (((Finset.Icc (1 : ℕ) n).filter Squarefree).card : ℝ) -\n          (6 / Real.pi ^ 2) * (n : ℝ))\n      (fun n : ℕ => Real.rpow (n : ℝ) ((1 : ℝ) / 4 + ε))\n)\n",
+    "state": "preparing",
+    "target_digest": "a71a38fadcd68d8ad925e1a68ff553028aa7ab8d0804e878293116f3e72cb4d7"
+  },
+  "target_id": "proposition"
+}
